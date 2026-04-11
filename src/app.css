@@ -1,0 +1,8 @@
+@import './styles/reset.css';
+@import './styles/tokens.css';
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}

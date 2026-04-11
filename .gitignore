@@ -1,0 +1,19 @@
+node_modules/
+build/
+.svelte-kit/
+.env
+.env.*
+!.env.example
+
+# Playwright
+playwright-report/
+test-results/
+
+# Coverage
+coverage/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
