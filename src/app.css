@@ -2,7 +2,15 @@
 @import './styles/tokens.css';
 
 body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-ui);
+  background-color: var(--gray-1);
+  color: var(--gray-5);
+  font-family: var(--font-sans);
+  line-height: 1.25;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
 }

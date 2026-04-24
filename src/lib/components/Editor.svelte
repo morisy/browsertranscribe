@@ -1,18 +1,16 @@
 <script lang="ts">
-  import { onMount, onDestroy, setContext } from 'svelte';
+  import { onMount, onDestroy } from 'svelte';
   import { Editor } from '@tiptap/core';
   import { getExtensions } from '../editor/editor.utils';
   import { transcriptStore, transcriptActions } from '../stores/transcript.store';
   import { playerActions } from '../stores/player.store';
+  import { editorStore } from '../stores/editor.store';
 
   export let editable = true;
 
   let editorElement: HTMLElement;
   let tiptapEditor: Editor | null = null;
   let isUpdatingFromStore = false;
-
-  // Provide editor access to child components via context
-  setContext('getEditor', () => tiptapEditor);
 
   onMount(() => {
     tiptapEditor = new Editor({
@@ -33,18 +31,28 @@
         if (isUpdatingFromStore) return;
         const html = editor.getHTML();
         transcriptActions.setContent(html);
+      },
+      onCreate: ({ editor }) => {
+        editorStore.set(editor);
       }
     });
+
+    return () => {
+      editorStore.set(null);
+      tiptapEditor?.destroy();
+      tiptapEditor = null;
+    };
   });
 
-  // Sync from store to editor when content is loaded externally (e.g. .otr import)
-  $: if (tiptapEditor && !tiptapEditor.isFocused) {
+  // Sync store → editor when content is loaded externally (e.g. .otr import)
+  let prevContent = '';
+  $: {
     const storeContent = $transcriptStore.content;
-    const editorContent = tiptapEditor.getHTML();
-    if (storeContent !== editorContent && storeContent !== '') {
+    if (tiptapEditor && storeContent !== prevContent && !tiptapEditor.isFocused) {
       isUpdatingFromStore = true;
-      tiptapEditor.commands.setContent(storeContent, false);
+      tiptapEditor.commands.setContent(storeContent || '<p></p>', false);
       isUpdatingFromStore = false;
+      prevContent = storeContent;
     }
   }
 
@@ -53,6 +61,7 @@
   }
 
   onDestroy(() => {
+    editorStore.set(null);
     tiptapEditor?.destroy();
     tiptapEditor = null;
   });
@@ -80,6 +89,7 @@
     color: var(--color-ink);
     outline: none;
     caret-color: var(--color-accent);
+    min-height: 200px;
   }
 
   :global(.editor__content p) {

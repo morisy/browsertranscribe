@@ -1,20 +1,88 @@
+/* DocumentCloud design system tokens — adapted for oTranscribe */
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,600;1,400&display=swap");
+
 :root {
-  /* Typography */
-  --font-editor: Georgia, 'Times New Roman', serif;
-  --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+  /* ---- Font Families ---------------------------------------------------- */
+  --font-sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-editor: Georgia, "Times New Roman", serif;
 
-  /* Color palette — newsprint-inspired, high contrast */
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #666;
-  --color-paper: #fafaf8;
-  --color-paper-raised: #ffffff;
-  --color-border: #e0e0e0;
-  --color-accent: #c0392b;       /* MuckRock red */
-  --color-accent-hover: #a93226;
-  --color-timestamp: #2471a3;    /* readable blue */
+  /* Backward-compat aliases */
+  --font-ui: var(--font-sans);
 
-  /* Spacing scale */
+  /* ---- Font Sizes ------------------------------------------------------- */
+  --font-xs: 0.75em;
+  --font-sm: 0.875em;
+  --font-md: 1em;
+  --font-lg: 1.25em;
+  --font-xl: 1.5em;
+
+  /* ---- Font Weights ----------------------------------------------------- */
+  --font-regular: 400;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ---- DC Color Ramps --------------------------------------------------- */
+  --white: #ffffff;
+  --black: #0c1e27;
+
+  --gray-5: #233944;
+  --gray-4: #5c717c;
+  --gray-3: #99a8b3;
+  --gray-2: #d8dee2;
+  --gray-1: #f5f6f7;
+
+  --blue-5: #053775;
+  --blue-4: #1367d0;
+  --blue-3: #4294f0;
+  --blue-2: #b5ceed;
+  --blue-1: #eef3f9;
+
+  --red-5: #302240;
+  --red-4: #5d275f;
+  --red-3: #e1275f;
+  --red-2: #eaa4bb;
+  --red-1: #fae8ee;
+
+  --orange-5: #36353f;
+  --orange-4: #69515c;
+  --orange-3: #ec7b6b;
+  --orange-2: #ffc2ba;
+  --orange-1: #fff0ee;
+
+  --yellow-5: #36453f;
+  --yellow-4: #69755c;
+  --yellow-3: #eccb6b;
+  --yellow-2: #ffe5ba;
+  --yellow-1: #fff9ee;
+
+  --green-5: #0e4450;
+  --green-4: #117383;
+  --green-3: #27c6a2;
+  --green-2: #9de3d3;
+  --green-1: #ebf9f6;
+
+  /* ---- Semantic Aliases ------------------------------------------------- */
+  --primary: var(--blue-3);
+
+  --fg-1: var(--gray-5);
+  --fg-2: var(--gray-4);
+  --fg-3: var(--gray-3);
+  --bg-1: var(--white);
+  --bg-2: var(--gray-1);
+  --bg-3: var(--gray-2);
+
+  /* ---- Backward-compat color aliases ------------------------------------ */
+  --color-ink: var(--gray-5);
+  --color-ink-muted: var(--gray-4);
+  --color-paper: var(--gray-1);
+  --color-paper-raised: var(--white);
+  --color-border: var(--gray-2);
+  --color-accent: var(--blue-3);
+  --color-accent-hover: var(--blue-4);
+  --color-timestamp: var(--blue-4);
+
+  /* ---- Spacing scale ---------------------------------------------------- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -22,24 +90,29 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* Editor */
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius: 0.5rem;
+  --radius-sm: 0.25rem;
+  --radius-lg: 1rem;
+
+  /* ---- Shadows ---------------------------------------------------------- */
+  --shadow-1: 0 2px 4px 2px rgba(30, 48, 56, 0.15);
+  --shadow-2: 0 6px 8px 0px rgba(30, 48, 56, 0.10);
+  --shadow-3: 0 2px 16px 2px rgba(30, 48, 56, 0.075);
+
+  /* ---- Z-index layers --------------------------------------------------- */
+  --z-toolbar: 5;
+  --z-navigation: 7;
+  --z-modal: 10;
+  --z-dropdown: 12;
+  --z-toast: 20;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --topnav-height: 56px;
+  --header-height: 56px;
+  --left-sidebar-width: 17rem;
+  --right-sidebar-width: 17rem;
   --editor-max-width: 780px;
   --editor-line-height: 1.8;
   --editor-font-size: 18px;
-
-  /* Layout */
-  --header-height: 48px;
-  --toolbar-height: 52px;
-  --statusbar-height: 28px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-ink: #e8e6e1;
-    --color-ink-muted: #999;
-    --color-paper: #1c1c1e;
-    --color-paper-raised: #2c2c2e;
-    --color-border: #3a3a3c;
-    --color-timestamp: #5aacde;
-  }
 }

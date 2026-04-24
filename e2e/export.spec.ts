@@ -19,26 +19,16 @@ test.describe('Export functionality', () => {
     await page.reload();
   });
 
-  test('export menu opens on Export button click', async ({ page }) => {
-    const exportBtn = page.getByRole('button', { name: /export/i });
-    await exportBtn.click();
-    await expect(page.getByRole('menu', { name: 'Export transcript' })).toBeVisible();
-  });
-
-  test('export menu shows all three formats', async ({ page }) => {
-    await page.getByRole('button', { name: /export/i }).click();
-    const menu = page.getByRole('menu');
-    await expect(menu.getByText('.otr')).toBeVisible();
-    await expect(menu.getByText('.txt')).toBeVisible();
-    await expect(menu.getByText('.md')).toBeVisible();
+  test('export actions are visible in the right rail', async ({ page }) => {
+    await expect(page.getByRole('button', { name: 'Save as .otr' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Export as plain text' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Export as Markdown' })).toBeVisible();
   });
 
   test('.otr download produces valid JSON with correct schema', async ({ page }) => {
-    await page.getByRole('button', { name: /export/i }).click();
-
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('menuitem', { name: /oTranscribe format/ }).click()
+      page.getByRole('button', { name: 'Save as .otr' }).click()
     ]);
 
     const content = await download.createReadStream();
@@ -58,11 +48,9 @@ test.describe('Export functionality', () => {
   });
 
   test('.txt download strips HTML tags', async ({ page }) => {
-    await page.getByRole('button', { name: /export/i }).click();
-
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('menuitem', { name: /plain text/i }).click()
+      page.getByRole('button', { name: 'Export as plain text' }).click()
     ]);
 
     const content = await download.createReadStream();

@@ -8,6 +8,8 @@ import { buildOtrDocument } from '../export/exportOtr';
 const AUTOSAVE_INTERVAL_MS = 1000;
 const BACKUP_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 
+const MIN_BACKUP_INTERVAL_MS = 2 * 60 * 1000; // don't create more than 1 backup per 2 min
+
 let autosaveTimer: ReturnType<typeof setInterval> | null = null;
 let backupTimer: ReturnType<typeof setInterval> | null = null;
 let lastBackupTime = 0;
@@ -66,5 +68,9 @@ export function manualSave(): void {
     player.currentTime
   );
   saveToStorage(STORAGE_KEY_CURRENT, doc);
+  if (Date.now() - lastBackupTime >= MIN_BACKUP_INTERVAL_MS) {
+    createBackup(doc);
+    lastBackupTime = Date.now();
+  }
   transcriptActions.markSaved();
 }

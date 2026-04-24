@@ -41,6 +41,23 @@ export function listBackups(): OtrBackup[] {
 }
 
 /**
+ * Delete a single backup by key.
+ */
+export function deleteBackup(key: string): void {
+  localStorage.removeItem(key);
+}
+
+/**
+ * Delete all backups.
+ */
+export function clearAllBackups(): void {
+  const backups = listBackups();
+  for (const backup of backups) {
+    localStorage.removeItem(backup.key);
+  }
+}
+
+/**
  * Remove oldest backups if count exceeds MAX_BACKUPS.
  */
 export function pruneBackups(): void {

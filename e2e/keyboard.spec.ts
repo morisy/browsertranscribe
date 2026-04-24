@@ -12,8 +12,9 @@ test.describe('Keyboard shortcuts', () => {
 
   test('keyboard shortcuts help opens on button click', async ({ page }) => {
     await page.getByRole('button', { name: 'Keyboard shortcuts' }).click();
-    await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
-    await expect(page.getByText('Play / Pause')).toBeVisible();
+    const dialog = page.getByRole('dialog', { name: 'Keyboard shortcuts' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('Play / Pause')).toBeVisible();
   });
 
   test('keyboard shortcuts dialog closes on overlay click', async ({ page }) => {

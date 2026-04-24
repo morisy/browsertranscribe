@@ -1,13 +1,10 @@
 <script lang="ts">
-  import { getContext } from 'svelte';
-  import type { Editor } from '@tiptap/core';
   import { playerStore, playerActions } from '../stores/player.store';
+  import { editorStore } from '../stores/editor.store';
   import { uiActions } from '../stores/ui.store';
   import { formatTime } from '../utils/time';
 
-  const editor = getContext<() => Editor | null>('getEditor');
-
-  $: currentEditor = editor?.();
+  $: currentEditor = $editorStore;
   $: isPlaying = $playerStore.playing;
   $: currentTime = $playerStore.currentTime;
   $: playbackRate = $playerStore.playbackRate;
@@ -166,93 +163,104 @@
   .toolbar {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-paper-raised);
-    border-bottom: 1px solid var(--color-border);
+    gap: 4px;
+    padding: 8px 14px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-2);
+    box-shadow: var(--shadow-2);
     flex-wrap: wrap;
+    position: sticky;
+    top: var(--topnav-height);
+    z-index: var(--z-toolbar);
   }
 
   .toolbar__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid transparent;
-    border-radius: 4px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: var(--radius-sm);
     background: transparent;
-    color: var(--color-ink);
+    color: var(--gray-5);
     cursor: pointer;
-    font-family: var(--font-ui);
+    font-family: var(--font-sans);
     font-size: 0.875rem;
-    transition: background-color 0.1s, color 0.1s;
+    transition: background-color 0.1s;
   }
 
   .toolbar__btn:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+    background: var(--gray-1);
   }
 
   .toolbar__btn:disabled {
-    opacity: 0.4;
+    opacity: 0.35;
     cursor: not-allowed;
   }
 
   .toolbar__btn--primary {
-    background: var(--color-accent);
-    color: white;
-    border-color: var(--color-accent);
+    background: var(--blue-3);
+    color: var(--white);
+    border: 1px solid var(--blue-4);
+    box-shadow: 0 2px 0 0 var(--blue-4);
+    width: auto;
+    padding: 0 10px;
+    font-weight: 600;
+    font-size: 0.875rem;
   }
 
   .toolbar__btn--primary:hover:not(:disabled) {
-    background: var(--color-accent-hover);
+    filter: brightness(1.05);
   }
 
   .toolbar__btn--active {
-    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+    background: var(--blue-1);
+    color: var(--blue-5);
   }
 
   .toolbar__btn--sm {
-    width: 24px;
-    height: 24px;
-    font-size: 1.1rem;
-    font-weight: bold;
+    width: 26px;
+    height: 26px;
+    font-size: 1rem;
+    font-weight: 700;
   }
 
   .toolbar__btn--format {
-    font-family: serif;
+    font-family: Georgia, serif;
     font-size: 1rem;
+    font-weight: 600;
   }
 
   .toolbar__time {
     font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: var(--color-ink);
-    min-width: 48px;
+    font-size: 0.8125rem;
+    color: var(--gray-5);
+    min-width: 44px;
     text-align: center;
-    padding: 0 var(--space-2);
+    padding: 0 6px;
+    font-weight: 600;
   }
 
   .toolbar__speed {
     display: flex;
     align-items: center;
-    gap: var(--space-1);
+    gap: 2px;
   }
 
   .toolbar__speed-value {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    min-width: 42px;
+    font-size: 0.75rem;
+    min-width: 40px;
     text-align: center;
-    color: var(--color-ink-muted);
+    color: var(--gray-4);
+    font-weight: 600;
   }
 
   .toolbar__divider {
     width: 1px;
-    height: 24px;
-    background: var(--color-border);
-    margin: 0 var(--space-1);
+    height: 22px;
+    background: var(--gray-2);
+    margin: 0 4px;
   }
 </style>

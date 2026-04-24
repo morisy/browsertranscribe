@@ -1,19 +1,30 @@
 <script lang="ts">
   import { transcriptionStore, transcriptionActions } from '../stores/transcription.store';
-  import { transcriptStore, transcriptActions } from '../stores/transcript.store';
+  import { transcriptActions } from '../stores/transcript.store';
   import { segmentsToHtml } from '../editor/editor.utils';
   import { uiActions } from '../stores/ui.store';
+  import { onDestroy } from 'svelte';
 
   $: status = $transcriptionStore.status;
   $: progress = $transcriptionStore.progress;
   $: isActive = status === 'loading-model' || status === 'transcribing';
 
-  // When transcription completes, insert segments into editor
-  $: if (status === 'complete' && $transcriptionStore.segments.length > 0) {
-    const html = segmentsToHtml($transcriptionStore.segments);
-    transcriptActions.setContent(html);
-    uiActions.enterWorkspace();
-  }
+  // Watch for completion and insert transcript into editor.
+  // Using a subscription instead of $: side-effect to avoid double-firing.
+  let lastHandledStatus = '';
+  const unsubscribe = transcriptionStore.subscribe((state) => {
+    if (state.status === 'complete' && lastHandledStatus !== 'complete') {
+      lastHandledStatus = 'complete';
+      if (state.segments.length > 0) {
+        const html = segmentsToHtml(state.segments);
+        transcriptActions.setContent(html);
+      }
+      uiActions.enterWorkspace();
+    } else if (state.status !== 'complete') {
+      lastHandledStatus = state.status;
+    }
+  });
+  onDestroy(unsubscribe);
 </script>
 
 {#if isActive}
@@ -27,27 +38,21 @@
         {/if}
       </span>
       {#if $transcriptionStore.backend}
-        <span class="progress__badge" title="Processing backend">
+        <span class="progress__badge">
           {$transcriptionStore.backend === 'webgpu' ? '⚡ WebGPU' : '🖥 CPU'}
         </span>
       {/if}
     </div>
 
     <div class="progress__bar-track" aria-hidden="true">
-      <div
-        class="progress__bar-fill"
-        style="width: {progress}%"
-      ></div>
+      <div class="progress__bar-fill" style="width: {progress}%"></div>
     </div>
 
     {#if $transcriptionStore.currentSegment}
       <p class="progress__segment">"{$transcriptionStore.currentSegment}"</p>
     {/if}
 
-    <button
-      class="progress__cancel"
-      on:click={transcriptionActions.cancel}
-    >
+    <button class="progress__cancel" on:click={transcriptionActions.cancel}>
       Cancel
     </button>
   </div>

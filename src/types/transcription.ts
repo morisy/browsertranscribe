@@ -14,7 +14,7 @@ export type TranscriptionStatus =
 
 export type WorkerInboundMessage =
   | { type: 'LOAD_MODEL'; payload: { modelId: string } }
-  | { type: 'START_TRANSCRIPTION'; payload: { audioBuffer: ArrayBuffer; language: string | null } }
+  | { type: 'START_TRANSCRIPTION'; payload: { audioData: Float32Array; language: string | null } }
   | { type: 'CANCEL' };
 
 export type WorkerOutboundMessage =
