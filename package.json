@@ -30,7 +30,6 @@
     "vitest": "^1.6.0"
   },
   "dependencies": {
-    "@esbuild/darwin-arm64": "^0.28.0",
     "@huggingface/transformers": "^3.0.0",
     "@tiptap/core": "^2.4.0",
     "@tiptap/extension-bold": "^2.4.0",
